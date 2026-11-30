@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>一人暮らしサバイバル・アドベンチャー（1年間自立生活編）</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="header-top">
+        <h1>一人暮らしサバイバル</h1>
+        <button id="btnBgmToggle" type="button" class="bgm-btn" title="BGMのON/OFF切り替え">🔇 BGM: OFF</button>
+    </div>
+    <div class="subtitle">高校生からの自立生活・1年間マネジメントシミュレーション</div>
+
+    <!-- ステータスバー（選択画面では横にリアルタイム増減を表示） -->
+    <div id="statusBar" class="status-bar hidden">
+        <div class="status-item">
+            <div class="status-label">所持金</div>
+            <div class="status-value-row">
+                <span id="statMoney" class="status-value money">¥200,000</span>
+                <span id="deltaMoney" class="stat-delta"></span>
+            </div>
+        </div>
+        <div class="status-item">
+            <div class="status-label">健康度 (最大100)</div>
+            <div class="status-value-row">
+                <span id="statHealth" class="status-value health">60</span>
+                <span id="deltaHealth" class="stat-delta"></span>
+            </div>
+        </div>
+        <div class="status-item">
+            <div class="status-label">幸福度 (最大100)</div>
+            <div class="status-value-row">
+                <span id="statHappiness" class="status-value happiness">70</span>
+                <span id="deltaHappiness" class="stat-delta"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 画面1：物件選択（スタート時） -->
+    <div id="screenProperty" class="card">
+        <div class="month-title">🏠 最初の住まいを選ぼう</div>
+        <p class="desc-text">一人暮らしの拠点となる部屋を決定します。初期資金は20万円、毎月の仕送りは3万円（交際費等で毎月2万円自動引き落とし）です。</p>
+        
+        <div class="property-grid">
+            <label class="property-option">
+                <input type="radio" name="property" value="1" checked>
+                <div class="property-title">① 駅チカ・学校徒歩圏の築浅ワンルーム</div>
+                <div class="property-desc">家賃：月80,000円 / 定期代：0円 / <b>初期費用：自転車購入代 15,000円</b><br>✨ メリット：通学ストレスゼロ！毎月心と体に余裕（健康+2 / 幸福+2）</div>
+            </label>
+            <label class="property-option">
+                <input type="radio" name="property" value="2">
+                <div class="property-title">② 電車で15分・標準的なアパート</div>
+                <div class="property-desc">家賃：月60,000円 / 定期代：25,000円（4月・10月に発生） / 初期費用：0円<br>⚖️ バランス型：王道のスタンダード物件（補正なし）</div>
+            </label>
+            <label class="property-option">
+                <input type="radio" name="property" value="3">
+                <div class="property-title">③ 郊外・電車で45分の格安物件</div>
+                <div class="property-desc">家賃：月40,000円 / 定期代：50,000円（4月・10月に発生） / 初期費用：0円<br>💧 デメリット：長距離通学でじわじわ疲弊（健康-2 / 幸福-2）</div>
+            </label>
+        </div>
+        <button id="btnStart" type="button" class="btn">この部屋で1年をスタートする！</button>
+    </div>
+
+    <!-- 画面1.5：ルーレットイベント決定画面 -->
+    <div id="screenRoulette" class="card hidden">
+        <div class="month-title">
+            <span id="rouletteMonthDisplay">4月</span>のイベント確認
+        </div>
+        <p id="rouletteSubText" class="desc-text">今月はどんな出来事が起きるか……？ストップボタンを押して運命を決めよう！</p>
+        
+        <div id="rouletteDisplayBox" class="roulette-box">
+            <div id="rouletteText" class="roulette-text">ルーレット待機中...</div>
+        </div>
+
+        <button id="btnStopRoulette" type="button" class="btn btn-warning" disabled>ルーレットを止める！</button>
+    </div>
+
+    <!-- 画面2：毎月の行動選択 -->
+    <div id="screenAction" class="card hidden">
+        <div class="month-title">
+            <span id="displayMonth">4月</span>の行動計画
+            <span id="displayPropertyBadge" class="badge">標準アパート</span>
+        </div>
+
+        <div id="eventContainer" class="event-box hidden">
+            <div id="eventTitle" class="event-title"></div>
+            <div id="eventDesc"></div>
+        </div>
+
+        <div class="section-title">🍳 食事スタイルを選ぶ</div>
+        <div class="radio-group">
+            <label class="radio-label">
+                <input type="radio" name="meal" value="cook" checked>
+                <div><b>自炊して節約コース</b>（食費: ¥25,000 / 光熱・通信: ¥15,000 / 健康 +3）<br><span class="note-text">※自炊の手間があるため「ガッツリ激務バイト」は選べません</span></div>
+            </label>
+            <label class="radio-label">
+                <input type="radio" name="meal" value="eatout">
+                <div><b>外食・コンビニ中心コース</b>（食費: ¥55,000 / 光熱・通信: ¥11,000 / 幸福 +3）</div>
+            </label>
+        </div>
+
+        <div class="section-title">💼 アルバイトを選ぶ</div>
+        <div class="radio-group">
+            <label class="radio-label">
+                <input type="radio" name="job" value="none" checked>
+                <div><b>バイトしない（休養専念）</b>（収入: ¥0 / 健康 +5 / 幸福 +5）</div>
+            </label>
+            <label class="radio-label">
+                <input type="radio" name="job" value="light">
+                <div><b>軽めバイト（週2日）</b>（収入: +¥40,000 / 健康 0 / 幸福 -5）</div>
+            </label>
+            <label class="radio-label">
+                <input type="radio" name="job" value="standard">
+                <div><b>標準バイト（週4日）</b>（収入: +¥80,000 / 健康 -10 / 幸福 -10）</div>
+            </label>
+            <label id="labelJobIntense" class="radio-label disabled-option">
+                <input id="radioJobIntense" type="radio" name="job" value="intense" disabled>
+                <div><b>ガッツリ激務（週6日）</b>（収入: +¥120,000 / 健康 -20 / 幸福 -20）<br><span id="intenseWarning" class="warn-text">※外食コース選択時のみ選択可能</span></div>
+            </label>
+        </div>
+
+        <div class="section-title">☕ 今月のリフレッシュ（1つ選ぶ）</div>
+        <div class="radio-group">
+            <label class="radio-label"><input type="radio" name="refresh" value="sleep" checked><div><b>🛏️ おうちでしっかり睡眠・休息</b>（費用: ¥0 / 健康 +5 / 幸福 +5）</div></label>
+            <label class="radio-label"><input type="radio" name="refresh" value="run"><div><b>🏃‍♂️ ランニング＆ストレッチ習慣</b>（費用: ¥0 / 健康 +10 / 幸福 -2）</div></label>
+            <label class="radio-label"><input type="radio" name="refresh" value="mealprep"><div><b>🥗 週末の作り置き＆栄養バランス飯</b>（費用: -¥3,500 / 健康 +12 / 幸福 +4）</div></label>
+            <label class="radio-label"><input type="radio" name="refresh" value="bath"><div><b>💆 スーパー銭湯・サウナでリフレッシュ</b>（費用: -¥4,000 / 健康 +10 / 幸福 +7）</div></label>
+            <label class="radio-label"><input type="radio" name="refresh" value="goodcook"><div><b>🍳 ちょっと贅沢なこだわり自炊</b>（費用: -¥5,000 / 健康 +8 / 幸福 +8）</div></label>
+            <label class="radio-label"><input type="radio" name="refresh" value="gym"><div><b>🏃 ジム・スポーツで本格トレーニング</b>（費用: -¥6,000 / 健康 +10 / 幸福 +8）</div></label>
+            <label class="radio-label"><input type="radio" name="refresh" value="book"><div><b>📚 興味のある本・雑誌の購入</b>（費用: -¥1,500 / 幸福 +4）</div></label>
+            <label class="radio-label"><input type="radio" name="refresh" value="cafe"><div><b>🍰 リッチなカフェでケーキセット</b>（費用: -¥2,000 / 健康 -1 / 幸福 +6）</div></label>
+            <label class="radio-label"><input type="radio" name="refresh" value="movie"><div><b>🍿 友達と映画鑑賞・カラオケ</b>（費用: -¥3,500 / 幸福 +10）</div></label>
+            <label class="radio-label"><input type="radio" name="refresh" value="shopping"><div><b>🛍️ 欲しかった服・小物の衝動買い</b>（費用: -¥10,000 / 幸福 +15）</div></label>
+        </div>
+
+        <button id="btnProcess" type="button" class="btn">この月の生活を確定して進む</button>
+    </div>
+
+    <!-- 画面3：月ごとの結果表示 -->
+    <div id="screenResult" class="card hidden">
+        <div class="month-title"><span id="resultMonthTitle">4月の収支結果</span></div>
+        <div id="resultSummaryBanner" class="result-summary"></div>
+        <div id="resultLog" class="log-box"></div>
+        <button id="btnNext" type="button" class="btn">次の月へ進む</button>
+    </div>
+
+    <!-- 画面4：ゲームオーバー / クリア画面 -->
+    <div id="screenEnd" class="card hidden">
+        <div class="month-title" id="endTitle">ゲーム終了</div>
+        <div id="endMessage" style="line-height: 1.6; font-size: 0.95rem; margin-bottom: 20px;"></div>
+        <button id="btnRestart" type="button" class="btn">最初からやり直す</button>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

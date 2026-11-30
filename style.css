@@ -1,0 +1,363 @@
+:root {
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --bg-color: #f3f4f6;
+    --card-bg: #ffffff;
+    --text-main: #1f2937;
+    --text-muted: #6b7280;
+    --danger: #ef4444;
+    --success: #10b981;
+    --warning: #f59e0b;
+}
+
+body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container {
+    width: 100%;
+    max-width: 700px;
+    background: var(--card-bg);
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    padding: 30px;
+    box-sizing: border-box;
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+h1 {
+    font-size: 1.5rem;
+    color: var(--primary);
+    margin: 0;
+}
+
+.bgm-btn {
+    background: #eef2ff;
+    color: var(--primary);
+    border: 1px solid #c7d2fe;
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.bgm-btn:hover {
+    background: #e0e7ff;
+}
+
+.bgm-btn.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+.subtitle {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 22px;
+}
+
+/* ステータスバー（画面上部に追従して見やすくする） */
+.status-bar {
+    position: sticky;
+    top: 10px;
+    z-index: 10;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    background: rgba(248, 250, 252, 0.96);
+    backdrop-filter: blur(6px);
+    padding: 14px 12px;
+    border-radius: 12px;
+    margin-bottom: 22px;
+    border: 1.5px solid #cbd5e1;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+.status-item {
+    text-align: center;
+}
+
+.status-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+    font-weight: bold;
+}
+
+.status-value-row {
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+.status-value {
+    font-size: 1.15rem;
+    font-weight: bold;
+}
+
+.stat-delta {
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+.money { color: var(--primary); }
+.health { color: var(--success); }
+.happiness { color: var(--warning); }
+
+.val-plus { color: #059669; }
+.val-minus { color: #dc2626; }
+.val-zero { color: #6b7280; }
+
+/* ゲーム画面カード */
+.card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.month-title {
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: var(--primary);
+    margin-bottom: 10px;
+    border-bottom: 2px solid #e0e7ff;
+    padding-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.desc-text {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+/* ルーレット演出ボックス */
+.roulette-box {
+    background: #1e293b;
+    color: #38bdf8;
+    border-radius: 12px;
+    padding: 30px 20px;
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: bold;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    border: 3px solid #475569;
+    box-shadow: inset 0 4px 6px rgba(0,0,0,0.3);
+}
+
+.roulette-text {
+    line-height: 1.4;
+}
+
+/* 物件選択 */
+.property-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.property-option {
+    display: block;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 15px;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: #fafafa;
+}
+
+.property-option:hover {
+    border-color: var(--primary);
+    background: #f5f3ff;
+}
+
+.property-title {
+    font-weight: bold;
+    font-size: 1rem;
+    color: var(--text-main);
+    margin-bottom: 4px;
+}
+
+.property-desc {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.45;
+}
+
+/* アクション選択 */
+.section-title {
+    font-size: 0.95rem;
+    font-weight: bold;
+    margin: 18px 0 8px 0;
+    color: var(--text-main);
+}
+
+.radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 220px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.radio-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.88rem;
+    background: #f8fafc;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.radio-label:hover:not(.disabled-option) {
+    background: #f1f5f9;
+}
+
+.radio-label input {
+    accent-color: var(--primary);
+}
+
+.disabled-option {
+    opacity: 0.55;
+    background: #e2e8f0;
+    cursor: not-allowed;
+}
+
+.note-text {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+
+.warn-text {
+    font-size: 0.78rem;
+    color: var(--danger);
+    font-weight: bold;
+}
+
+/* ボタン */
+.btn {
+    display: block;
+    width: 100%;
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 14px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: pointer;
+    text-align: center;
+    transition: background 0.2s;
+    margin-top: 20px;
+}
+
+.btn:hover:not(:disabled) {
+    background: var(--primary-hover);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-warning { background: var(--warning); color: #78350f; }
+.btn-warning:hover:not(:disabled) { background: #d97706; color: white; }
+
+.btn-small {
+    display: inline-block;
+    width: auto;
+    padding: 8px 14px;
+    margin-top: 10px;
+    margin-right: 8px;
+    font-size: 0.85rem;
+}
+
+.btn-danger { background: var(--danger); }
+.btn-danger:hover { background: #dc2626; }
+.btn-success { background: var(--success); }
+.btn-success:hover { background: #059669; }
+
+/* イベント・結果ログ */
+.event-box {
+    background: #fef3c7;
+    border: 1px solid #f59e0b;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.event-title {
+    font-weight: bold;
+    color: #d97706;
+    margin-bottom: 4px;
+}
+
+.result-summary {
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 12px 15px;
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    text-align: center;
+}
+
+.log-box {
+    background: #f1f5f9;
+    border-radius: 10px;
+    padding: 15px;
+    font-size: 0.86rem;
+    line-height: 1.7;
+    max-height: 260px;
+    overflow-y: auto;
+    margin-bottom: 15px;
+}
+
+.hidden { display: none !important; }
+
+.badge {
+    display: inline-block;
+    background: #e0e7ff;
+    color: var(--primary);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: bold;
+}
