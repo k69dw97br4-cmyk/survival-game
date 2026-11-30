@@ -119,8 +119,7 @@ document.addEventListener("DOMContentLoaded", () => {
         propertyType: 1,
         rent: 80000,
         commuterPass: 0,
-        monthlyIncome: 30000,   // 仕送り3万円
-        fixedSocialCost: 20000  // 毎月の交際費2万円
+        monthlyIncome: 40000 // 仕送り・支給額 4万円（交際費の固定引き落としはなし）
     };
 
     const months = ["4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月", "1月", "2月", "3月"];
@@ -214,7 +213,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // ==========================================
     document.getElementById("btnStart").addEventListener("click", () => {
         playSound("click");
-        startBgm(); // スタート押下時にBGMを自動再生！
+        startBgm();
         startGame();
     });
     document.getElementById("btnStopRoulette").addEventListener("click", () => stopRoulette());
@@ -255,9 +254,8 @@ document.addEventListener("DOMContentLoaded", () => {
         let dHealth = 0;
         let dHap = 0;
 
-        // 1. 定期収入・交際費・家賃
+        // 1. 定期収入・家賃（交際費の固定マイナスはなし）
         dMoney += state.monthlyIncome;
-        dMoney -= state.fixedSocialCost;
         dMoney -= state.rent;
 
         // 2. 定期券（4月・10月）
@@ -325,7 +323,6 @@ document.addEventListener("DOMContentLoaded", () => {
         return `<span class="${cls}">${text}</span>`;
     }
 
-    // 上部ステータスバーの横の（+ / -）表示切り替え
     function updateTopStatusDelta(isVisible) {
         const elM = document.getElementById("deltaMoney");
         const elH = document.getElementById("deltaHealth");
@@ -339,7 +336,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         const { dMoney, dHealth, dHap } = calculateMonthlyDelta();
-        // 上限100キャップを考慮した実質増減値
         const actualDHealth = clampStat(state.health + dHealth) - state.health;
         const actualDHap = clampStat(state.happiness + dHap) - state.happiness;
 
@@ -376,7 +372,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function startRoulettePhase() {
-        updateTopStatusDelta(false); // ルーレット中は増減予測を隠す
+        updateTopStatusDelta(false);
         const mStr = months[state.monthIndex];
         document.getElementById('rouletteMonthDisplay').innerText = mStr;
         document.getElementById('screenAction').classList.add('hidden');
@@ -491,7 +487,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         enforceCookingRestriction();
-        updateTopStatusDelta(true); // 選択画面に入ったので上部の（+ / -）表示をON！
+        updateTopStatusDelta(true);
     }
 
     function resolveTrap(isHooked) {
@@ -513,7 +509,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function processMonth() {
-        updateTopStatusDelta(false); // 確定後は上の増減表示を消す
+        updateTopStatusDelta(false);
         const mStr = months[state.monthIndex];
         let log = [];
         const beforeMoney = state.money - trapResultDelta.money;
@@ -524,25 +520,21 @@ document.addEventListener("DOMContentLoaded", () => {
             log.push(`・🚲 初期費用（自転車購入代）: <span class="val-minus">-¥${properties[state.propertyType].bikeCost.toLocaleString()}</span>（※入居時に支払い済）`);
         }
 
-        // 1. 定期収入
+        // 1. 定期収入（4万円・交際費固定引き落としなし）
         state.money += state.monthlyIncome;
-        log.push(`・仕送り振込: <span class="val-plus">+¥${state.monthlyIncome.toLocaleString()}</span>`);
+        log.push(`・仕送り・支給額振込: <span class="val-plus">+¥${state.monthlyIncome.toLocaleString()}</span>`);
 
-        // 2. 交際費・雑費
-        state.money -= state.fixedSocialCost;
-        log.push(`・交際費・お小遣い（固定）: <span class="val-minus">-¥${state.fixedSocialCost.toLocaleString()}</span>`);
-
-        // 3. 家賃
+        // 2. 家賃
         state.money -= state.rent;
         log.push(`・家賃引き落とし（${properties[state.propertyType].name}）: <span class="val-minus">-¥${state.rent.toLocaleString()}</span>`);
 
-        // 4. 定期券
+        // 3. 定期券
         if ((state.monthIndex === 0 || state.monthIndex === 6) && state.commuterPass > 0) {
             state.money -= state.commuterPass;
             log.push(`・🎫 半年定期券の購入: <span class="val-minus">-¥${state.commuterPass.toLocaleString()}</span>`);
         }
 
-        // 5. 物件補正
+        // 4. 物件補正
         const pMod = properties[state.propertyType];
         if (pMod.healthMod !== 0 || pMod.hapMod !== 0) {
             state.health = clampStat(state.health + pMod.healthMod);
@@ -550,7 +542,7 @@ document.addEventListener("DOMContentLoaded", () => {
             log.push(`・住環境補正（${pMod.name}）: 健康 ${pMod.healthMod >= 0 ? '+' : ''}${pMod.healthMod} / 幸福 ${pMod.hapMod >= 0 ? '+' : ''}${pMod.hapMod}`);
         }
 
-        // 6. 食事
+        // 5. 食事
         const meal = document.querySelector('input[name="meal"]:checked').value;
         if (meal === 'cook') {
             state.money -= 40000;
@@ -562,7 +554,7 @@ document.addEventListener("DOMContentLoaded", () => {
             log.push(`・食事＆光熱通信（外食コース）: 食費¥55,000 ＋ 光熱通信¥11,000 ＝ <span class="val-minus">-¥66,000</span>（幸福 +3）`);
         }
 
-        // 7. アルバイト
+        // 6. アルバイト
         const job = document.querySelector('input[name="job"]:checked').value;
         if (job === 'none') {
             state.health = clampStat(state.health + 5);
@@ -584,7 +576,7 @@ document.addEventListener("DOMContentLoaded", () => {
             log.push(`・アルバイト（激務週6）: <span class="val-plus">+¥120,000</span>（健康 -20 / 幸福 -20）`);
         }
 
-        // 8. リフレッシュ
+        // 7. リフレッシュ
         const refreshKey = document.querySelector('input[name="refresh"]:checked').value;
         const refObj = refreshOptions[refreshKey];
         if (refObj) {
@@ -595,7 +587,7 @@ document.addEventListener("DOMContentLoaded", () => {
             log.push(`・リフレッシュ（${refObj.name}）: ${costStr}（健康 ${refObj.health >= 0 ? '+' : ''}${refObj.health} / 幸福 ${refObj.hap >= 0 ? '+' : ''}${refObj.hap}）`);
         }
 
-        // 9. イベント
+        // 8. イベント
         if (currentEvent) {
             if (currentEvent.type === "trap") {
                 if (trapResolved) {
