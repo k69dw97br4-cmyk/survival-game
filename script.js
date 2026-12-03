@@ -112,14 +112,14 @@ document.addEventListener("DOMContentLoaded", () => {
     // 2. ゲーム基本データ・状態管理
     // ==========================================
     let state = {
-        money: 200000,
-        health: 60,     // 初期値60
-        happiness: 70,  // 初期値70
-        monthIndex: 0,  // 0:4月 〜 11:3月
+        money: 150000,       // 初期所持金 15万円
+        health: 60,          // 初期値60
+        happiness: 70,       // 初期値70
+        monthIndex: 0,       // 0:4月 〜 11:3月
         propertyType: 1,
         rent: 80000,
         commuterPass: 0,
-        monthlyIncome: 40000 // 仕送り・支給額 4万円（交際費の固定引き落としはなし）
+        monthlyIncome: 60000 // 仕送り・支給額 6万円
     };
 
     const months = ["4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月", "1月", "2月", "3月"];
@@ -254,7 +254,7 @@ document.addEventListener("DOMContentLoaded", () => {
         let dHealth = 0;
         let dHap = 0;
 
-        // 1. 定期収入・家賃（交際費の固定マイナスはなし）
+        // 1. 定期収入・家賃
         dMoney += state.monthlyIncome;
         dMoney -= state.rent;
 
@@ -520,7 +520,7 @@ document.addEventListener("DOMContentLoaded", () => {
             log.push(`・🚲 初期費用（自転車購入代）: <span class="val-minus">-¥${properties[state.propertyType].bikeCost.toLocaleString()}</span>（※入居時に支払い済）`);
         }
 
-        // 1. 定期収入（4万円・交際費固定引き落としなし）
+        // 1. 定期収入（6万円）
         state.money += state.monthlyIncome;
         log.push(`・仕送り・支給額振込: <span class="val-plus">+¥${state.monthlyIncome.toLocaleString()}</span>`);
 
